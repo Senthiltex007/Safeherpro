@@ -1,0 +1,12 @@
+--- Python/thread_pthread.h
++++ Python/thread_pthread.h
+@@ -30,6 +30,9 @@
+ #include <pthread.h>
+ #include <semaphore.h>
+ 
++// Patch: Disable sem_clockwait for Termux compatibility
++#undef HAVE_SEM_CLOCKWAIT
++
+ #ifdef __cplusplus
+ extern "C" {
+ #endif

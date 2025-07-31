@@ -1,0 +1,17 @@
+--- Python/thread_pthread.h.orig
++++ Python/thread_pthread.h
+@@ -479,8 +479,13 @@
+     struct timespec ts;
+     int status;
+
++#if defined(__ANDROID__)
++    // sem_clockwait is not supported on Android. Use sem_timedwait as fallback.
++    gettimeofday(&tv, NULL);
++    TIMEVAL_TO_TIMESPEC(&tv, &ts);
++    status = fix_status(sem_timedwait(thelock, &ts));
++#else
+     status = fix_status(sem_clockwait(thelock, CLOCK_MONOTONIC,
+                                       &ts));
++#endif
+     if (status == 0)
+         return PY_LOCK_ACQUIRED;

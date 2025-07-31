@@ -1,0 +1,22 @@
+--- a/Python/thread_pthread.h
++++ b/Python/thread_pthread.h
+@@ -480,7 +480,13 @@
+ static int
+ sem_timedwait_monotonic(sem_t *thelock, _PyTime_t timeout)
+ {
+-    int status;
+-    status = fix_status(sem_clockwait(thelock, CLOCK_MONOTONIC,
+-                                      _PyTime_AsTimespec_clamp(timeout)));
+-    return status;
++#ifdef __ANDROID__
++    // sem_clockwait is not available on Android; use sem_timedwait
++    struct timespec ts;
++    _PyTime_AsTimespec_clamp(timeout, &ts);
++    return sem_timedwait(thelock, &ts);
++#else
++    int status;
++    status = fix_status(sem_clockwait(thelock, CLOCK_MONOTONIC,
++                                      _PyTime_AsTimespec_clamp(timeout)));
++    return status;
++#endif
+ }
