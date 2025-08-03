@@ -38,7 +38,7 @@ version = 0.1
 # (list) Application requirements
 # comma separated e.g. requirements = sqlite3,kivy
 requirements = python,kivy
-android.arch = arm64-v8a
+android.archs = arm64-v8a
 
 # (str) Custom source folders for requirements
 # Sets custom source for any requirements with recipes
@@ -103,7 +103,7 @@ fullscreen = 0
 
 # (int) Target Android API, should be as high as possible.
 android.api = 31
-android.build_tools_version = 33.0.2
+android.build_tools_version = 28.0.3
 
 
 # (int) Minimum API your APK / AAB will support.
@@ -127,7 +127,7 @@ android.ndk_path = /data/data/com.termux/files/home/.buildozer/android/platform/
 
 
 # (str) Android SDK directory (if empty, it will be automatically downloaded.)
-#android.sdk_path =
+android.sdk_path = /data/data/com.termux/files/home/android-sdk
 # (str) Android NDK directory (if empty, it will be automatically downloaded.)
 
 # (str) ANT directory (if empty, it will be automatically downloaded.)
@@ -459,3 +459,4 @@ warn_on_root = 1
 # Add custom patch to override thread_pthread.h
 android.patch = patches/
 
+android.sdk_path = /data/data/com.termux/files/home/android-sdk
